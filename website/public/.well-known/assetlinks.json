@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.billreminder.app",
+      "sha256_cert_fingerprints": [
+        "DD:DB:D1:83:6B:AA:EC:68:A2:3A:02:B7:36:E4:D7:FE:8C:EB:1D:9D:6F:48:ED:16:85:46:28:BF:06:1F:B4:58",
+        "1F:90:A6:02:4B:BF:EA:6E:27:CF:B6:FA:45:19:F8:DD:64:47:3B:DF:6B:C8:31:50:E5:98:F3:53:08:F5:93:C0"
+      ]
+    }
+  }
+]

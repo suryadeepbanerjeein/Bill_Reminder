@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "Bill Reminder",
+    "slug": "bill-reminder",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "bill-reminder",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#D17D00"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.billreminder.app"
+    },
+    "android": {
+      "userInterfaceStyle": "light",
+      "adaptiveIcon": {
+        "backgroundColor": "#080810",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "package": "com.billreminder.app",
+      "googleServicesFile": "./google-services.json",
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "billreminder.suryadeepbanerjee.in",
+              "pathPrefix": "/bill/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "@react-native-google-signin/google-signin",
+      "expo-router",
+      "expo-secure-store",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#1C1C1E"
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}

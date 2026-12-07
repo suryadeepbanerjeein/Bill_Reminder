@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		/* ── Light Mode Variables ── */
+		--color-canvas: #fafafa;
+		--color-surface: #ffffff;
+		--color-input: #f4f4f5;
+		--color-border: #e4e4e7;
+
+		--color-primary: #09090b;
+		--color-secondary: #71717a;
+
+		--color-accent: #ba9618;
+		--color-accent-hover: #d1a920;
+		--color-accent-muted: rgba(186, 150, 24, 0.08);
+		--color-accent-text: #09090b;
+
+		--color-error: #dc2626;
+		--color-success: #10b981;
+		--color-warning: #f59e0b;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			/* ── Dark Mode Variables (Default as per user, but respects system first) ── */
+			--color-canvas: #0a0a0c;
+			--color-surface: #131418;
+			--color-input: #1a1c22;
+			--color-border: #282b34;
+
+			--color-primary: #f4f4f6;
+			--color-secondary: #8e929e;
+
+			--color-accent: #ba9618;
+			--color-accent-hover: #d1a920;
+			--color-accent-muted: rgba(186, 150, 24, 0.12);
+			--color-accent-text: #0a0a0c; /* Text On Gold */
+		}
+	}
+
+	/* Manual overrides */
+	.dark {
+		--color-canvas: #0a0a0c;
+		--color-surface: #131418;
+		--color-input: #1a1c22;
+		--color-border: #282b34;
+
+		--color-primary: #f4f4f6;
+		--color-secondary: #8e929e;
+
+		--color-accent: #ba9618;
+		--color-accent-hover: #d1a920;
+		--color-accent-muted: rgba(186, 150, 24, 0.12);
+		--color-accent-text: #0a0a0c;
+	}
+
+	.light {
+		--color-canvas: #fafafa;
+		--color-surface: #ffffff;
+		--color-input: #f4f4f5;
+		--color-border: #e4e4e7;
+
+		--color-primary: #09090b;
+		--color-secondary: #71717a;
+
+		--color-accent: #ba9618;
+		--color-accent-hover: #d1a920;
+		--color-accent-muted: rgba(186, 150, 24, 0.08);
+		--color-accent-text: #09090b;
+	}
+
+	html, body {
+		background-color: var(--color-canvas);
+		color: var(--color-primary);
+		@apply font-sans antialiased selection:bg-accent selection:text-accent-text;
+		overscroll-behavior: none;
+	}
+}
+
+@layer utilities {
+	.tabular-nums {
+		font-variant-numeric: tabular-nums;
+	}
+	.section {
+		@apply py-24 lg:py-32;
+	}
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+	width: 6px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--color-border);
+	border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-secondary);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* ─── New animations from hero-1 ─── */
+@keyframes fade-in {
+	0% {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fade-up {
+	0% {
+		opacity: 0;
+		transform: translateY(40px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-in {
+	animation: fade-in 0.8s ease-out forwards;
+}
+
+.animate-fade-up {
+	animation: fade-up 0.8s ease-out forwards;
+}
+
+/* ─── Legacy compatibility layer ─────────────────────────────────────────────
+   Pages still using the old CSS API (AcceptInvite, NotFound, AuthError,
+   Terms, PrivacyPolicy): legacy tokens + button/card classes that were
+   removed when index.css migrated to the --color-* system. Without these,
+   `var(--ink)` etc. resolve to nothing and text on gold buttons is invisible. */
+:root {
+	--bg:        var(--color-canvas);
+	--ink:       var(--color-primary);
+	--ink-2:     var(--color-secondary);
+	--ink-3:     var(--color-secondary);
+	--ink-4:     var(--color-secondary);
+	--surface-1: var(--color-surface);
+	--border:    var(--color-border);
+	--brand:     var(--color-accent);
+	--accent:    var(--color-accent);
+	--r-xl:      16px;
+}
+
+@layer components {
+	.btn-primary,
+	.btn-outline,
+	.btn-ghost {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 12px 24px;
+		border-radius: 10px;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+		cursor: pointer;
+		border: 1px solid transparent;
+		transition: background-color 150ms, color 150ms, border-color 150ms;
+	}
+	.btn-primary {
+		background: var(--color-accent);
+		color: var(--color-accent-text);
+	}
+	.btn-primary:hover {
+		background: var(--color-accent-hover);
+	}
+	.btn-outline {
+		background: transparent;
+		border-color: var(--color-border);
+		color: var(--color-primary);
+	}
+	.btn-outline:hover {
+		background: var(--color-input);
+	}
+	.btn-ghost {
+		background: transparent;
+		color: var(--color-secondary);
+	}
+	.btn-ghost:hover {
+		color: var(--color-primary);
+	}
+	.card {
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: 12px;
+		box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.08), 0 1px 4px 0 rgba(0, 0, 0, 0.04);
+	}
+}

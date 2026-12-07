@@ -78,6 +78,7 @@ export default function Download() {
     };
   }, []);
 
+  const version = release.status === "published" ? release.version : "";
   const [primaryBuild, ...otherBuilds] = release.status === "published" ? release.builds : [];
   const releaseMessage = {
     checking: "Checking GitHub for the Android release.",
@@ -121,7 +122,7 @@ export default function Download() {
             </p>
 
             <a
-              href={primaryBuild ? androidDownloadUrl(primaryBuild.file) : GITHUB_RELEASES}
+              href={primaryBuild ? androidDownloadUrl(version, primaryBuild.file) : GITHUB_RELEASES}
               className={`mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-input bg-accent px-4 py-3 text-center text-sm font-bold text-accent-text transition-colors hover:bg-accent-hover ${focusRing}`}
             >
               {primaryBuild ? downloadIcon : arrowIcon}
@@ -130,7 +131,7 @@ export default function Download() {
 
             {primaryBuild && (
               <a
-                href={`${GITHUB_RELEASES}/latest`}
+                href={`${GITHUB_RELEASES}/tag/${encodeURIComponent(version)}`}
                 className={`mt-4 inline-flex min-h-10 items-center gap-2 rounded-input text-sm font-semibold text-secondary underline underline-offset-4 hover:text-primary ${focusRing}`}
               >
                 Release notes on GitHub {arrowIcon}
@@ -146,7 +147,7 @@ export default function Download() {
                   {otherBuilds.map((build) => (
                     <li key={build.file}>
                       <a
-                        href={androidDownloadUrl(build.file)}
+                        href={androidDownloadUrl(version, build.file)}
                         className={`flex min-h-12 items-center justify-between gap-3 rounded-input py-3 text-primary hover:text-accent ${focusRing}`}
                       >
                         <span>

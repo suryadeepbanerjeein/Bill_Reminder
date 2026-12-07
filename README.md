@@ -594,15 +594,15 @@ MIT
 
 ## Downloads
 
-Download the latest release from [GitHub Releases](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/latest).
+Download [Bill Reminder 1.0.0](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/tag/v1.0.0) for Android.
 
 | APK | Description | SHA-256 |
 |---|---|---|
-| [`Bill-Reminder-arm64-v8a.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/latest/download/Bill-Reminder-arm64-v8a.apk) | Most modern Android phones | `29F60B535645BD33987D91AA99838A18C6BB26D3BEE0311B9E7BAAB6CB4CCD04` |
-| [`Bill-Reminder-armeabi-v7a.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/latest/download/Bill-Reminder-armeabi-v7a.apk) | Older / entry-level Android phones | `0A6CC18D8C562A937F133FB428478537F05CD375D23E279329F1EED54C64AC32` |
-| [`Bill-Reminder-Universal.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/latest/download/Bill-Reminder-Universal.apk) | All supported architectures | `890E686661C0571456FF009CC5038DC2E60CFD97AE3726BB6E0C2B5E4A188271` |
-| [`Bill-Reminder-x86.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/latest/download/Bill-Reminder-x86.apk) | Older Android emulators | `6D82F3E2A55B043B1DDCE4EF94D76EF0BAAD88A65202E056D32B889598BCE6D0` |
-| [`Bill-Reminder-x86_64.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/latest/download/Bill-Reminder-x86_64.apk) | Emulators and compatible tablets | `FC26CD8E597D8BB5B5A01FC2CCD8C8A326B0F03C4B1421492EB8D78E034C4D78` |
+| [`Bill-Reminder-arm64-v8a.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/download/v1.0.0/Bill-Reminder-arm64-v8a.apk) | Most modern Android phones | `3A0C0AA925185563A4FB31D80ABCEB0CE80E6008CEFA4E2D2CE7FE04B9CB8F24` |
+| [`Bill-Reminder-armeabi-v7a.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/download/v1.0.0/Bill-Reminder-armeabi-v7a.apk) | Older / entry-level Android phones | `E80C1210A5484D683291A9755B1E35E9E8116689F709FF7535975FF5E3D6BE61` |
+| [`Bill-Reminder-Universal.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/download/v1.0.0/Bill-Reminder-Universal.apk) | All supported architectures | `CE502478D32AE1A370C58A238B93EC25BFE15E22D8AA2AA5F69DB3C5DCB3F42B` |
+| [`Bill-Reminder-x86.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/download/v1.0.0/Bill-Reminder-x86.apk) | Older Android emulators | `A926490C93007E72B83109863CA10987DDD262B1DB1F0C8304B44BBA86A14DC5` |
+| [`Bill-Reminder-x86_64.apk`](https://github.com/suryadeepbanerjeein/Bill_Reminder/releases/download/v1.0.0/Bill-Reminder-x86_64.apk) | Emulators and compatible tablets | `25D4D974835E9987F1E2E390944C8D1E014B5071ADA31E03E87D781AADF766B9` |
 
 ### Recommended download
 

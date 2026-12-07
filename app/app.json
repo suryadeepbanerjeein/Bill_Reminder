@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bill Reminder",
     "slug": "bill-reminder",
-    "version": "2.0.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "bill-reminder",
@@ -17,6 +17,7 @@
       "bundleIdentifier": "com.billreminder.app"
     },
     "android": {
+      "versionCode": 3,
       "userInterfaceStyle": "light",
       "adaptiveIcon": {
         "backgroundColor": "#080810",

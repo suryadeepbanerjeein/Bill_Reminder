@@ -715,7 +715,7 @@ export default function SettingsScreen() {
             subtitle="View source code"
             leading={<Ionicons name="logo-github" size={20} className="text-primary" />}
             trailing={<Ionicons name="open-outline" size={16} className="text-primary" />}
-            onPress={() => Linking.openURL("https://github.com/suryadeepbanerjee/Bill-Reminder")}
+            onPress={() => Linking.openURL("https://github.com/suryadeepbanerjeein/Bill_Reminder")}
             showDivider
           />
           <ListItem

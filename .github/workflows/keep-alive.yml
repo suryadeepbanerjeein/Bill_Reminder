@@ -4,11 +4,22 @@ on:
     - cron: "0 6 */3 * *"
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - name: Ping Supabase
+      - name: Read a public category preset
+        env:
+          SUPABASE_PUBLIC_KEY: ${{ vars.SUPABASE_PUBLIC_KEY }}
         run: |
-          curl -sf -X GET "https://dyhajmtfkjtwkijhptjx.supabase.co/rest/v1/" \
-            -H "apikey: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}"
+          if [ -z "$SUPABASE_PUBLIC_KEY" ]; then
+            echo "::error::Set the SUPABASE_PUBLIC_KEY repository variable before running this workflow."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 20 --retry 2 \
+            --output /dev/null --write-out 'Supabase responded with HTTP %{http_code}\n' \
+            --header "apikey: $SUPABASE_PUBLIC_KEY" \
+            'https://dyhajmtfkjtwkijhptjx.supabase.co/rest/v1/category_presets?select=id&limit=1'

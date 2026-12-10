@@ -8,7 +8,7 @@
 
 # 🔔 Bill Reminder
 
-### A private, cross-platform way to stay ahead of recurring payments.
+### A private, cross-platform way to stay ahead of recurring payments
 
 <p>
   <a href="https://billreminder.suryadeepbanerjee.in">

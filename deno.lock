@@ -16,6 +16,7 @@
     }
   },
   "redirects": {
+    "https://esm.sh/uncrypto@%5E0.1.3?target=denonext": "https://esm.sh/uncrypto@0.1.3?target=denonext",
     "https://esm.sh/uncrypto@^0.1.3?target=denonext": "https://esm.sh/uncrypto@0.1.3?target=denonext"
   },
   "remote": {
@@ -48,6 +49,7 @@
             "npm:expo-font@~14.0.12",
             "npm:expo-haptics@~15.0.8",
             "npm:expo-linking@8.0",
+            "npm:expo-navigation-bar@~5.0.10",
             "npm:expo-notifications@0.32",
             "npm:expo-router@6.0",
             "npm:expo-secure-store@~15.0.8",

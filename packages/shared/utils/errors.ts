@@ -39,6 +39,8 @@ const SAFE_MESSAGES = new Set([
   "We couldn't verify you're human. Please try again.",
   // Household invite messages (from invite-member edge function)
   "No account found with this email. They must sign up first.",
+  // Forgot-password account check (from turnstile-guard "recover")
+  "No account found with this email. Please sign up.",
   "Only the household owner can invite members.",
   "This user is already a member of this household.",
   "This invite has reached the maximum number of sends.",

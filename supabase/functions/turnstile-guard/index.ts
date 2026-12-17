@@ -16,6 +16,7 @@
 //   200 { ok: true }
 //   400 { error }                       unknown action / bad body
 //   401 { error }                       captcha token missing or invalid
+//   404 { error, code: "no_account" }   recover: no account for body.email
 //   429 { error, retryAfterSeconds }    rate limited
 
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
@@ -156,6 +157,21 @@ serve(async (req: Request) => {
           ? "Too many attempts. Please try again in a moment."
           : `Too many attempts. Please try again in ${Math.ceil(wait / 60)} minute${Math.ceil(wait / 60) === 1 ? "" : "s"}.`;
       return json(req, { error: message, retryAfterSeconds: wait }, 429);
+    }
+
+    // ── 3. Forgot-password account check (recover only) ───────────────────
+    // Runs only after the captcha and rate limit above pass, so the
+    // "no account" answer cannot be harvested in bulk. user_exists is
+    // service-role only (migration 078).
+    if (action === "recover" && typeof body?.email === "string" && body.email.length <= 320) {
+      const { data: exists, error: existsError } = await adminClient.rpc("user_exists", {
+        p_email: body.email,
+      });
+      if (existsError) {
+        console.error(`turnstile-guard user_exists failed: ${existsError.message}`);
+      } else if (exists === false) {
+        return json(req, { error: "No account found with this email. Please sign up.", code: "no_account" }, 404);
+      }
     }
 
     return json(req, { ok: true }, 200);

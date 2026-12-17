@@ -116,10 +116,14 @@ export async function captchaOptions(): Promise<CaptchaOptions> {
  * or null to proceed. Fails OPEN only when the guard is completely
  * unreachable (transport error) — any guard response is honored.
  */
-async function runGuard(action: string, token?: string): Promise<string | null> {
+async function runGuard(
+  action: string,
+  token?: string,
+  extra?: Record<string, unknown>,
+): Promise<string | null> {
   const { supabase } = await import("../lib/supabase/client");
   const { data, error } = await supabase.functions.invoke("turnstile-guard", {
-    body: { action, captchaToken: token },
+    body: { ...extra, action, captchaToken: token },
   });
 
   const payload = (data ?? null) as { ok?: boolean; error?: string } | null;
@@ -151,9 +155,10 @@ async function runGuard(action: string, token?: string): Promise<string | null> 
 export function withCaptcha<T extends { error: unknown }>(
   action: string,
   execute: (options: CaptchaOptions) => Promise<T>,
+  guardBody?: Record<string, unknown>,
 ): Promise<T> {
   return runWithCaptcha(execute, captchaOptions, async (token) => {
-    const denied = await runGuard(action, token);
+    const denied = await runGuard(action, token, guardBody);
     if (denied) return { error: new Error(denied) } as T;
     return null;
   }).finally(() => closeCaptchaOverlay());

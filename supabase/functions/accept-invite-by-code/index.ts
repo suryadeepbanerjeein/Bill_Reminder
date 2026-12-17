@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.177.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
-import { internalError } from "../_shared/http.ts";
+import { internalError, isUuid } from "../_shared/http.ts";
 import { getRateLimiter, clientIp } from "../_shared/rate-limit.ts";
 
 /**
@@ -41,6 +41,14 @@ serve(async (req: Request) => {
       return new Response(
         JSON.stringify({ error: "code and householdId are required" }),
         { status: 400, headers: { ...corsHeaders(req), "Content-Type": "application/json" } },
+      );
+    }
+
+    // Codes are household_members.id UUIDs; anything else cannot match a row.
+    if (!isUuid(code) || !isUuid(householdId)) {
+      return new Response(
+        JSON.stringify({ error: "Invitation not found. The link may have already been used or is invalid." }),
+        { status: 404, headers: { ...corsHeaders(req), "Content-Type": "application/json" } },
       );
     }
 

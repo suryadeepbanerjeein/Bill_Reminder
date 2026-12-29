@@ -19,11 +19,13 @@
   <a href="https://billreminder.suryadeepbanerjee.in"><img src="https://img.shields.io/badge/Platforms-iOS%20%7C%20Android%20%7C%20Web-D1A920?style=flat-square&labelColor=0A0A0C" alt="Platforms"></a>
 </p>
 
-<p>
-  <a href="https://docs.suryadeepbanerjee.in/billreminder">
+<div align="center">
+  <br>
+  <a href="https://docs.suryadeepbanerjee.in/bill-reminder">
     <img src="https://img.shields.io/badge/Read%20Complete%20Documentation-D1A920?style=for-the-badge&labelColor=0A0A0C&logo=readthedocs&logoColor=D1A920" alt="Read complete documentation">
   </a>
-</p>
+  <br><br>
+</div>
 
 <p>
   <a href="https://expo.dev"><img src="https://img.shields.io/badge/React%20Native-Expo%2054-20232A?style=for-the-badge&logo=expo&logoColor=D1A920" alt="React Native + Expo"></a>
@@ -73,7 +75,7 @@
 
 Full documentation — setup, architecture, recurrence engine, security model, and deployment — lives at:
 
-**[docs.suryadeepbanerjee.in/billreminder](https://docs.suryadeepbanerjee.in/billreminder)**
+**[docs.suryadeepbanerjee.in/bill-reminder](https://docs.suryadeepbanerjee.in/bill-reminder)**
 
 ---
 

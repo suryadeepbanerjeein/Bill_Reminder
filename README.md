@@ -20,6 +20,12 @@
 </p>
 
 <p>
+  <a href="https://docs.suryadeepbanerjee.in/billreminder">
+    <img src="https://img.shields.io/badge/Read%20Complete%20Documentation-D1A920?style=for-the-badge&labelColor=0A0A0C&logo=readthedocs&logoColor=D1A920" alt="Read complete documentation">
+  </a>
+</p>
+
+<p>
   <a href="https://expo.dev"><img src="https://img.shields.io/badge/React%20Native-Expo%2054-20232A?style=for-the-badge&logo=expo&logoColor=D1A920" alt="React Native + Expo"></a>
   <a href="https://vitejs.dev"><img src="https://img.shields.io/badge/React-Vite%206-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React + Vite"></a>
   <a href="https://supabase.com"><img src="https://img.shields.io/badge/Supabase-PostgreSQL-20232A?style=for-the-badge&logo=supabase&logoColor=3FCF8E" alt="Supabase"></a>
@@ -38,6 +44,7 @@
 <details>
 <summary><b>Table of contents</b></summary>
 
+- [Documentation](#documentation)
 - [The idea](#the-idea)
 - [Product tour](#product-tour)
 - [Bill lifecycle at a glance](#bill-lifecycle-at-a-glance)
@@ -59,6 +66,14 @@
 - [License](#license)
 
 </details>
+
+---
+
+## Documentation
+
+Full documentation — setup, architecture, recurrence engine, security model, and deployment — lives at:
+
+**[docs.suryadeepbanerjee.in/billreminder](https://docs.suryadeepbanerjee.in/billreminder)**
 
 ---
 

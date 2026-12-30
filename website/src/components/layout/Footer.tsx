@@ -35,6 +35,7 @@ export default function Footer() {
                   { label: "How it Works", href: "/#how-it-works" },
                   { label: "Download", href: "/#download" },
                   { label: "FAQ", href: "/#faq" },
+                  { label: "Docs", href: "https://docs.suryadeepbanerjee.in/bill-reminder" },
                 ].map(l => (
                   <a key={l.label} href={l.href} className={linkClass}>
                     {l.label}

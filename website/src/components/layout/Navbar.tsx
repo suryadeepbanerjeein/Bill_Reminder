@@ -10,6 +10,7 @@ const NAV_LINKS = [
 	{ label: "Features", href: "/#features" },
 	{ label: "How it Works", href: "/#how-it-works" },
 	{ label: "FAQ", href: "/#faq" },
+	{ label: "Docs", href: "https://docs.suryadeepbanerjee.in/bill-reminder" },
 	{ label: "Download", href: "/#download" },
 ];
 
